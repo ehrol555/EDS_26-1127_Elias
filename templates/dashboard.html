@@ -1,0 +1,489 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | LiDAR Research System{% endblock %}
+
+{% block content %}
+
+<style>
+    .dashboard-container {
+        padding-top: 30px;
+        padding-bottom: 50px;
+    }
+
+    .dashboard-header {
+        margin-bottom: 25px;
+    }
+
+    .dashboard-header h1 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 30px;
+        font-weight: 700;
+        color: #4A1425;
+        margin-bottom: 7px;
+    }
+
+    .dashboard-header p {
+        color: #68717D;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .summary-panel {
+        background: linear-gradient(120deg, #4A1425, #701C35);
+        color: #FFFFFF;
+        padding: 30px;
+        border-radius: 13px;
+        margin-bottom: 30px;
+        box-shadow: 0 5px 16px rgba(74,20,37,0.12);
+    }
+
+    .summary-label {
+        color: #FFFFFF;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1.3px;
+        margin-bottom: 12px;
+    }
+
+    /* IMPROVED RESEARCH TITLE */
+    .summary-panel h2 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 32px;
+        font-weight: 800;
+        color: #FFFFFF !important;
+        margin-bottom: 14px;
+        line-height: 1.35;
+        letter-spacing: 0.3px;
+        text-shadow: 0 2px 5px rgba(0,0,0,0.35);
+        opacity: 1 !important;
+    }
+
+    .summary-panel p {
+        color: #FFFFFF;
+        font-size: 13px;
+        opacity: 1;
+        margin: 0;
+        line-height: 1.7;
+    }
+
+    .summary-correlation {
+        text-align: right;
+    }
+
+    .summary-correlation .value {
+        font-family: 'Poppins', sans-serif;
+        font-size: 34px;
+        font-weight: 800;
+        color: #FFFFFF;
+    }
+
+    .summary-correlation .label {
+        color: #FFFFFF;
+        font-size: 12px;
+        opacity: 0.9;
+    }
+
+    .section-heading {
+        font-family: 'Poppins', sans-serif;
+        font-size: 19px;
+        font-weight: 700;
+        color: #4A1425;
+        border-left: 4px solid #701C35;
+        padding-left: 12px;
+        margin: 32px 0 18px;
+    }
+
+    .stat-card {
+        background: #FFFFFF;
+        border: 1px solid #E1E3E6;
+        border-radius: 11px;
+        padding: 19px;
+        height: 100%;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.035);
+        transition: 0.2s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 7px 18px rgba(74,20,37,0.08);
+    }
+
+    .stat-card.primary {
+        border-top: 4px solid #701C35;
+    }
+
+    .stat-label {
+        color: #68717D;
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 9px;
+    }
+
+    .stat-value {
+        color: #4A1425;
+        font-family: 'Poppins', sans-serif;
+        font-size: 25px;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+    }
+
+    .stat-unit {
+        color: #8A929C;
+        font-size: 11px;
+        margin-top: 5px;
+    }
+
+    .research-card {
+        background: white;
+        border: 1px solid #E1E3E6;
+        border-radius: 11px;
+        padding: 21px;
+        height: 100%;
+        transition: 0.2s ease;
+    }
+
+    .research-card:hover {
+        border-color: #C9AAB5;
+        transform: translateY(-3px);
+        box-shadow: 0 6px 16px rgba(74,20,37,0.07);
+    }
+
+    .research-card h5 {
+        font-family: 'Poppins', sans-serif;
+        color: #4A1425;
+        font-size: 15px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .research-card p {
+        color: #68717D;
+        font-size: 12px;
+        line-height: 1.6;
+        margin-bottom: 16px;
+    }
+
+    .research-link {
+        color: #701C35;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .research-link:hover {
+        color: #4A1425;
+        text-decoration: underline;
+    }
+
+    .dashboard-divider {
+        border-color: #E1E3E6;
+        margin: 30px 0;
+    }
+
+    @media (max-width: 767px) {
+        .dashboard-header h1 {
+            font-size: 25px;
+        }
+
+        .summary-panel {
+            padding: 23px;
+        }
+
+        .summary-panel h2 {
+            font-size: 25px;
+        }
+
+        .summary-correlation {
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .stat-value {
+            font-size: 22px;
+        }
+    }
+</style>
+
+<div class="container dashboard-container">
+
+    <!-- HEADER -->
+    <div class="dashboard-header">
+        <h1>LiDAR Research Dashboard</h1>
+        <p>
+            Statistical overview of the LiDAR range and raw intensity dataset.
+        </p>
+    </div>
+
+    <!-- RESEARCH SUMMARY -->
+    <div class="summary-panel">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <div class="summary-label">Research Overview</div>
+
+                <h2>LiDAR Range and Intensity Analysis</h2>
+
+                <p>
+                    Explore the statistical characteristics of the dataset,
+                    examine measurement patterns, and compare raw intensity
+                    values across different measurement ranges and frames.
+                </p>
+            </div>
+
+            <div class="col-md-4 summary-correlation">
+                <div class="label">Pearson Correlation</div>
+                <div class="value">
+                    {{ "%.4f"|format(stats.correlation) }}
+                </div>
+                <div class="label">Range vs. Raw Intensity</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DATASET OVERVIEW -->
+    <h3 class="section-heading">Dataset Overview</h3>
+
+    <div class="row g-3">
+
+        <div class="col-md-4">
+            <div class="stat-card primary">
+                <div class="stat-label">Total Measurements</div>
+                <div class="stat-value">
+                    {{ "{:,}".format(stats.total_measurements) }}
+                </div>
+                <div class="stat-unit">Recorded LiDAR measurements</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card primary">
+                <div class="stat-label">Unique Frames</div>
+                <div class="stat-value">
+                    {{ "{:,}".format(stats.unique_frames) }}
+                </div>
+                <div class="stat-unit">Available LiDAR frames</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card primary">
+                <div class="stat-label">Range and Intensity Correlation</div>
+                <div class="stat-value">
+                    {{ "%.4f"|format(stats.correlation) }}
+                </div>
+                <div class="stat-unit">Pearson correlation coefficient</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- RANGE STATISTICS -->
+    <h3 class="section-heading">Range Statistics</h3>
+
+    <div class="row g-3">
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-label">Mean Range</div>
+                <div class="stat-value">{{ "%.3f"|format(stats.range.mean) }}</div>
+                <div class="stat-unit">Meters</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-label">Median Range</div>
+                <div class="stat-value">{{ "%.3f"|format(stats.range.median) }}</div>
+                <div class="stat-unit">Meters</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-label">Standard Deviation</div>
+                <div class="stat-value">{{ "%.3f"|format(stats.range.std) }}</div>
+                <div class="stat-unit">Meters</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-label">Minimum Range</div>
+                <div class="stat-value">{{ "%.3f"|format(stats.range.min) }}</div>
+                <div class="stat-unit">Meters</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-label">Maximum Range</div>
+                <div class="stat-value">{{ "%.3f"|format(stats.range.max) }}</div>
+                <div class="stat-unit">Meters</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-label">Variance</div>
+                <div class="stat-value">{{ "%.3f"|format(stats.range.variance) }}</div>
+                <div class="stat-unit">Square meters</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-label">Skewness</div>
+                <div class="stat-value">{{ "%.3f"|format(stats.range.skewness) }}</div>
+                <div class="stat-unit">Range distribution</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-label">Interquartile Range</div>
+                <div class="stat-value">{{ "%.3f"|format(stats.range.iqr) }}</div>
+                <div class="stat-unit">Meters</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-label">Range Outliers</div>
+                <div class="stat-value">{{ "{:,}".format(stats.range.outliers.count) }}</div>
+                <div class="stat-unit">Potential outlier measurements</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- INTENSITY STATISTICS -->
+    <h3 class="section-heading">Raw Intensity Statistics</h3>
+
+    <div class="row g-3">
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-label">Mean Intensity</div>
+                <div class="stat-value">{{ "%.3f"|format(stats.intensity.mean) }}</div>
+                <div class="stat-unit">Raw intensity units</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-label">Median Intensity</div>
+                <div class="stat-value">{{ "%.3f"|format(stats.intensity.median) }}</div>
+                <div class="stat-unit">Raw intensity units</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-label">Standard Deviation</div>
+                <div class="stat-value">{{ "%.3f"|format(stats.intensity.std) }}</div>
+                <div class="stat-unit">Raw intensity units</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-label">Minimum Intensity</div>
+                <div class="stat-value">{{ "%.3f"|format(stats.intensity.min) }}</div>
+                <div class="stat-unit">Raw intensity units</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-label">Maximum Intensity</div>
+                <div class="stat-value">{{ "%.3f"|format(stats.intensity.max) }}</div>
+                <div class="stat-unit">Raw intensity units</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-label">Variance</div>
+                <div class="stat-value">{{ "%.3f"|format(stats.intensity.variance) }}</div>
+                <div class="stat-unit">Squared raw intensity units</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-label">Skewness</div>
+                <div class="stat-value">{{ "%.3f"|format(stats.intensity.skewness) }}</div>
+                <div class="stat-unit">Intensity distribution</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-label">Interquartile Range</div>
+                <div class="stat-value">{{ "%.3f"|format(stats.intensity.iqr) }}</div>
+                <div class="stat-unit">Raw intensity units</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-label">Intensity Outliers</div>
+                <div class="stat-value">{{ "{:,}".format(stats.intensity.outliers.count) }}</div>
+                <div class="stat-unit">Potential outlier measurements</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- RESEARCH NAVIGATION -->
+    <hr class="dashboard-divider">
+
+    <h3 class="section-heading">Research Sections</h3>
+
+    <div class="row g-3">
+
+        <div class="col-md-4">
+            <div class="research-card">
+                <h5>Dataset and Analysis</h5>
+                <p>
+                    Explore the dataset and review the available
+                    measurement analysis.
+                </p>
+                <a href="{{ url_for('dataset') }}" class="research-link">
+                    Open Dataset & Analysis →
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="research-card">
+                <h5>Research Results</h5>
+                <p>
+                    View statistical visualizations, frame comparisons,
+                    trends, and intensity heatmaps.
+                </p>
+                <a href="{{ url_for('results') }}" class="research-link">
+                    View Research Results →
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="research-card">
+                <h5>Research Interpretation</h5>
+                <p>
+                    Read the findings and explanations based on
+                    the statistical analysis.
+                </p>
+                <a href="{{ url_for('interpretation') }}" class="research-link">
+                    Open Interpretation →
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

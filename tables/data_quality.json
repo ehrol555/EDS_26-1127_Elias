@@ -1,0 +1,24 @@
+{
+    "total_measurements": 18489600,
+    "unique_frames": 107,
+    "missing_values": 0,
+    "missing_rows": 0,
+    "zero_intensity": 69,
+    "zero_intensity_percentage": 0.0004,
+    "very_short_range": 1348,
+    "very_short_range_percentage": 0.0073,
+    "zero_range": 0,
+    "invalid_range_rows": 0,
+    "invalid_intensity_rows": 0,
+    "duplicate_rows": 416797,
+    "retained_measurements": 18489600,
+    "excluded_measurements": 0,
+    "cleaning_rules": {
+        "missing_values": "Exclude rows with missing required values",
+        "range": "Retain measurements with range greater than 0",
+        "intensity": "Retain measurements with intensity greater than or equal to 0",
+        "zero_intensity": "Flagged but retained",
+        "very_short_range": "Flagged but retained",
+        "duplicates": "Counted but not automatically removed"
+    }
+}

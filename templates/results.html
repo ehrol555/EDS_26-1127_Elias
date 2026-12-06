@@ -1,0 +1,708 @@
+
+{% extends "base.html" %}
+
+{% block title %}Research Results | LiDAR Research System{% endblock %}
+
+{% block content %}
+
+<style>
+    .results-header {
+        margin-bottom: 30px;
+    }
+
+    .results-header h1 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 30px;
+        font-weight: 700;
+        color: #4A1425;
+    }
+
+    .results-header p {
+        color: #68717D;
+        font-size: 15px;
+    }
+
+    .section-heading {
+        font-family: 'Poppins', sans-serif;
+        font-size: 21px;
+        font-weight: 600;
+        color: #4A1425;
+        border-left: 4px solid #701C35;
+        padding-left: 12px;
+        margin: 30px 0 20px;
+    }
+
+    .visual-card {
+        background: #FFFFFF;
+        border: 1px solid #E1E3E6;
+        border-radius: 12px;
+        padding: 20px;
+        height: 100%;
+        box-shadow: 0 3px 12px rgba(74, 20, 37, 0.05);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .visual-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 7px 18px rgba(74, 20, 37, 0.10);
+    }
+
+    .visual-card h4 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+        color: #4A1425;
+        margin-bottom: 15px;
+    }
+
+    .visual-card img {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        border-radius: 7px;
+        border: 1px solid #E1E3E6;
+    }
+
+    .visual-description {
+        color: #68717D;
+        font-size: 13px;
+        margin-top: 14px;
+        margin-bottom: 0;
+        line-height: 1.6;
+    }
+
+    .visual-number {
+        display: inline-block;
+        background: #F3E9ED;
+        color: #701C35;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 5px 9px;
+        border-radius: 5px;
+        margin-bottom: 12px;
+    }
+
+    /* COMPACT FRAME STATISTICS */
+
+    .frame-stats-heading {
+        font-family: 'Poppins', sans-serif;
+        font-size: 15px;
+        font-weight: 600;
+        color: #4A1425;
+        margin-bottom: 10px;
+    }
+
+    .frame-stat-card {
+        background: #FAF8F9;
+        border: 1px solid #E8DDE1;
+        border-radius: 8px;
+        padding: 9px 11px;
+        height: 100%;
+        min-height: 85px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .frame-stat-label {
+        display: block;
+        color: #68717D;
+        font-size: 11px;
+        font-weight: 500;
+        margin-bottom: 4px;
+        line-height: 1.4;
+    }
+
+    .frame-stat-value {
+        display: block;
+        color: #4A1425;
+        font-family: 'Poppins', sans-serif;
+        font-size: 17px;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+        line-height: 1.3;
+    }
+
+    .frame-stat-unit {
+        color: #68717D;
+        font-size: 10px;
+        margin-top: 3px;
+    }
+
+    .stats-message {
+        color: #68717D;
+        font-size: 11px;
+        margin-top: 8px;
+        margin-bottom: 0;
+    }
+
+    .results-note {
+        background: #F3E9ED;
+        border-left: 4px solid #701C35;
+        padding: 15px 18px;
+        border-radius: 7px;
+        color: #46505C;
+        font-size: 13px;
+        line-height: 1.7;
+        margin-top: 25px;
+    }
+
+    .results-note strong {
+        color: #4A1425;
+    }
+
+    .page-divider {
+        border-color: #E1E3E6;
+        margin: 35px 0;
+    }
+
+    .btn-maroon {
+        background: #701C35;
+        color: #FFFFFF;
+        border: 1px solid #701C35;
+        border-radius: 7px;
+        padding: 9px 18px;
+    }
+
+    .btn-maroon:hover {
+        background: #4A1425;
+        border-color: #4A1425;
+        color: #FFFFFF;
+    }
+
+    @media (max-width: 576px) {
+        .results-header h1 {
+            font-size: 24px;
+        }
+
+        .visual-card {
+            padding: 15px;
+        }
+
+        .frame-stat-value {
+            font-size: 16px;
+        }
+
+        .frame-stat-card {
+            min-height: 78px;
+        }
+    }
+</style>
+
+<div class="container mt-4 mb-5">
+
+    <!-- PAGE HEADER -->
+    <div class="results-header">
+        <h1>Research Results</h1>
+        <p>
+            Visualization and animation results of the LiDAR dataset analysis.
+        </p>
+    </div>
+
+    <!-- STATIC VISUALIZATIONS -->
+    <h3 class="section-heading">Static Visualizations</h3>
+
+    <div class="row g-4 align-items-start">
+
+        <!-- GRAPH 1 -->
+        <div class="col-lg-4 col-md-6">
+            <div class="visual-card">
+                <span class="visual-number">VISUALIZATION 01</span>
+                <h4>LiDAR Range vs. Average Intensity</h4>
+
+                <img
+                    src="{{ url_for('serve_output', filename='static/range_vs_intensity.png') }}"
+                    alt="LiDAR range versus average intensity"
+                    loading="lazy"
+                >
+
+                <p class="visual-description">
+                    Shows how average raw intensity varies across different
+                    LiDAR measurement distances.
+                </p>
+            </div>
+        </div>
+
+        <!-- GRAPH 2 -->
+        <div class="col-lg-4 col-md-6">
+            <div class="visual-card">
+                <span class="visual-number">VISUALIZATION 02</span>
+                <h4>Range and Intensity Scatter Plot</h4>
+
+                <img
+                    src="{{ url_for('serve_output', filename='static/range_intensity_scatter.png') }}"
+                    alt="LiDAR range and intensity scatter plot"
+                    loading="lazy"
+                >
+
+                <p class="visual-description">
+                    Displays the distribution and relationship between
+                    individual range and raw intensity measurements.
+                </p>
+            </div>
+        </div>
+
+        <!-- GRAPH 3 -->
+        <div class="col-lg-4 col-md-6">
+            <div class="visual-card">
+                <span class="visual-number">VISUALIZATION 03</span>
+                <h4>Intensity Distribution</h4>
+
+                <img
+                    src="{{ url_for('serve_output', filename='static/intensity_distribution.png') }}"
+                    alt="LiDAR raw intensity distribution"
+                    loading="lazy"
+                >
+
+                <p class="visual-description">
+                    Illustrates the distribution of raw intensity values
+                    recorded in the dataset.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FRAME-BASED COMPARISON -->
+    <div class="row g-4 mt-1">
+
+        <div class="col-12">
+            <div class="visual-card">
+
+                <span class="visual-number">VISUALIZATION 04</span>
+                <h4>Frame-Based Intensity Comparison</h4>
+
+                <p class="visual-description mb-3">
+                    Select a LiDAR frame to examine how its average raw intensity
+                    varies across different measurement distances.
+                </p>
+
+                <form method="GET" action="{{ url_for('results') }}"
+                      class="mb-4">
+
+                    <label for="frame_id" class="form-label fw-semibold">
+                        Select LiDAR Frame
+                    </label>
+
+                    <div class="d-flex flex-wrap gap-2">
+
+                        <select
+                            name="frame_id"
+                            id="frame_id"
+                            class="form-select"
+                            style="max-width: 450px;"
+                            required
+                        >
+
+                            <option value="" disabled
+                                {% if not selected_frame %}selected{% endif %}>
+                                Choose a frame
+                            </option>
+
+                            {% for frame in available_frames %}
+                                <option value="{{ frame }}"
+                                    {% if frame == selected_frame %}selected{% endif %}>
+                                    {{ frame }}
+                                </option>
+                            {% endfor %}
+
+                        </select>
+
+                        <button type="submit" class="btn btn-maroon">
+                            View Frame
+                        </button>
+
+                    </div>
+                </form>
+
+                {% if selected_frame %}
+
+                    <div class="row g-3 align-items-start">
+
+                        <div class="col-lg-6">
+
+                            <img
+                                src="{{ url_for('frame_chart', frame_id=selected_frame) }}"
+                                alt="Average raw intensity by distance for {{ selected_frame }}"
+                                loading="lazy"
+                            >
+
+                            <p class="visual-description">
+                                Displaying results for frame:
+                                <strong>{{ selected_frame }}</strong>
+                            </p>
+
+                        </div>
+
+                        <div class="col-lg-6">
+
+                            <h5 class="frame-stats-heading">
+                                Frame Statistical Summary
+                            </h5>
+
+                            <div
+                                id="frame-stats-container"
+                                data-stats-url="{{ url_for('frame_stats', frame_id=selected_frame) }}"
+                            >
+
+                                <div class="row g-2">
+
+                                    <div class="col-md-6">
+                                        <div class="frame-stat-card">
+                                            <span class="frame-stat-label">
+                                                Total Measurements
+                                            </span>
+                                            <span class="frame-stat-value" id="total-measurements">
+                                                Loading...
+                                            </span>
+                                            <div class="frame-stat-unit">
+                                                Recorded measurements
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="frame-stat-card">
+                                            <span class="frame-stat-label">
+                                                Average Raw Intensity
+                                            </span>
+                                            <span class="frame-stat-value" id="average-intensity">
+                                                Loading...
+                                            </span>
+                                            <div class="frame-stat-unit">
+                                                Intensity units
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="frame-stat-card">
+                                            <span class="frame-stat-label">
+                                                Highest Bin Average
+                                            </span>
+                                            <span class="frame-stat-value" id="highest-intensity">
+                                                Loading...
+                                            </span>
+                                            <div class="frame-stat-unit">
+                                                Intensity units
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="frame-stat-card">
+                                            <span class="frame-stat-label">
+                                                Lowest Bin Average
+                                            </span>
+                                            <span class="frame-stat-value" id="lowest-intensity">
+                                                Loading...
+                                            </span>
+                                            <div class="frame-stat-unit">
+                                                Intensity units
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <div class="frame-stat-card">
+                                            <span class="frame-stat-label">
+                                                Average Measurement Distance
+                                            </span>
+                                            <span class="frame-stat-value" id="average-distance">
+                                                Loading...
+                                            </span>
+                                            <div class="frame-stat-unit">
+                                                Meters (m)
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <p id="stats-message"
+                                   class="stats-message"
+                                   aria-live="polite">
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                {% else %}
+
+                    <div class="row g-4 align-items-start">
+
+                        <div class="col-lg-6">
+                            <img
+                                src="{{ url_for('serve_output', filename='static/frame_intensity_comparison.png') }}"
+                                alt="Comparison of average raw intensity across LiDAR frames"
+                                loading="lazy"
+                            >
+
+                            <p class="visual-description">
+                                Choose a frame from the dropdown to view its
+                                individual intensity graph and statistical summary.
+                            </p>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <h5 class="frame-stats-heading">
+                                Frame Statistical Summary
+                            </h5>
+
+                            <p class="stats-message">
+                                Select a LiDAR frame to display its five
+                                statistical summary values here.
+                            </p>
+                        </div>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FRAME COMPARISON ANALYSIS -->
+    <hr class="page-divider">
+
+    <h3 class="section-heading">Frame Comparison Analysis</h3>
+
+    <p class="visual-description mb-3">
+        These visualizations compare weighted average raw intensity across
+        the 107 LiDAR frames and their measurement distance intervals.
+    </p>
+
+    <div class="row g-4">
+
+        <!-- VISUALIZATION 05 -->
+        <div class="col-12">
+            <div class="visual-card">
+
+                <span class="visual-number">VISUALIZATION 05</span>
+                <h4>Top 10 vs. Bottom 10 Frames</h4>
+
+                <img
+                    src="{{ url_for('serve_output', filename='static/top_bottom_frame_intensity.png') }}"
+                    alt="Top ten and bottom ten frames by weighted average intensity"
+                    loading="lazy"
+                >
+
+                <p class="visual-description">
+                    Compares the ten frames with the highest and lowest
+                    weighted average raw intensity values against the
+                    overall dataset average.
+                </p>
+
+            </div>
+        </div>
+
+        <!-- VISUALIZATION 06 -->
+        <div class="col-12">
+            <div class="visual-card">
+
+                <span class="visual-number">VISUALIZATION 06</span>
+                <h4>Frame Intensity Trend</h4>
+
+                <img
+                    src="{{ url_for('serve_output', filename='static/frame_intensity_trend.png') }}"
+                    alt="Weighted average raw intensity trend across 107 LiDAR frames"
+                    loading="lazy"
+                >
+
+                <p class="visual-description">
+                    Presents the changes in weighted average raw intensity
+                    across all 107 frames, including the overall weighted
+                    average reference line.
+                </p>
+
+            </div>
+        </div>
+
+        <!-- VISUALIZATION 07 -->
+        <div class="col-12">
+            <div class="visual-card">
+
+                <span class="visual-number">VISUALIZATION 07</span>
+                <h4>Frame vs. Distance Intensity Heatmap</h4>
+
+                <img
+                    src="{{ url_for('serve_output', filename='static/frame_intensity_heatmap.png') }}"
+                    alt="Heatmap of mean raw intensity across 107 frames and 54 distance intervals"
+                    loading="lazy"
+                >
+
+                <p class="visual-description">
+                    Displays mean raw intensity across 107 frames and
+                    54 distance intervals. The color scale represents
+                    the intensity values for each frame-distance combination.
+                </p>
+
+            </div>
+        </div>
+
+        <!-- VISUALIZATION 08: NEW -->
+        <div class="col-12">
+            <div class="visual-card">
+
+                <span class="visual-number">VISUALIZATION 08</span>
+                <h4>Frame-Level Range–Intensity Correlation</h4>
+
+                <img
+                    src="{{ url_for('serve_output', filename='static/frame_correlation_chart.png') }}"
+                    alt="Pearson correlation between LiDAR measurement range and raw intensity across 107 frames"
+                    loading="lazy"
+                >
+
+                <p class="visual-description">
+                    Compares the Pearson correlation coefficients of
+                    all 107 LiDAR frames. It illustrates how the
+                    strength of the relationship between measurement
+                    range and raw intensity varies across frames.
+                    The horizontal reference line represents the
+                    mean frame-level correlation.
+                </p>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ANIMATIONS -->
+    <hr class="page-divider">
+
+    <h3 class="section-heading">Data Animations</h3>
+
+    <div class="row g-4">
+
+        <!-- ANIMATION 1 -->
+        <div class="col-lg-6">
+            <div class="visual-card">
+                <span class="visual-number">ANIMATION 01</span>
+                <h4>LiDAR Intensity Across Measurement Distance</h4>
+
+                <img
+                    src="{{ url_for('serve_output', filename='animations/lidar_intensity_decay.gif') }}"
+                    alt="LiDAR intensity across measurement distance animation"
+                    loading="lazy"
+                >
+
+                <p class="visual-description">
+                    Illustrates how raw intensity measurements change
+                    across different measurement distances.
+                </p>
+            </div>
+        </div>
+
+        <!-- ANIMATION 2 -->
+        <div class="col-lg-6">
+            <div class="visual-card">
+                <span class="visual-number">ANIMATION 02</span>
+                <h4>LiDAR Intensity Frame Sequence</h4>
+
+                <img
+                    src="{{ url_for('serve_output', filename='animations/lidar_frames.gif') }}"
+                    alt="LiDAR intensity frame sequence animation"
+                    loading="lazy"
+                >
+
+                <p class="visual-description">
+                    Presents a sequence of LiDAR frames to illustrate
+                    changes in the recorded intensity data.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- RESEARCH NOTE -->
+    <div class="results-note">
+        <strong>Research Note:</strong>
+        Raw intensity is used as the measured variable in these
+        visualizations. It should not automatically be interpreted as
+        direct LiDAR confidence without technical validation.
+    </div>
+
+    <!-- NAVIGATION -->
+    <hr class="page-divider">
+
+    <a href="{{ url_for('dashboard') }}" class="btn btn-maroon">
+        Back to Dashboard
+    </a>
+
+</div>
+
+<!-- FRAME STATISTICS FETCH -->
+{% if selected_frame %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const statsContainer = document.getElementById("frame-stats-container");
+    const statsMessage = document.getElementById("stats-message");
+
+    if (!statsContainer) {
+        return;
+    }
+
+    const statsUrl = statsContainer.dataset.statsUrl;
+
+    fetch(statsUrl)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Unable to retrieve frame statistics.");
+            }
+
+            return response.json();
+        })
+        .then(stats => {
+
+            document.getElementById("total-measurements").textContent =
+                Number(stats.total_measurements).toLocaleString();
+
+            document.getElementById("average-intensity").textContent =
+                Number(stats.average_intensity).toLocaleString();
+
+            document.getElementById("highest-intensity").textContent =
+                Number(stats.highest_intensity).toLocaleString();
+
+            document.getElementById("lowest-intensity").textContent =
+                Number(stats.lowest_intensity).toLocaleString();
+
+            document.getElementById("average-distance").textContent =
+                Number(stats.average_distance).toFixed(2);
+
+            statsMessage.textContent =
+                "Statistical summary loaded for " + stats.frame_id + ".";
+
+        })
+        .catch(error => {
+
+            console.error("Frame statistics error:", error);
+
+            const statIds = [
+                "total-measurements",
+                "average-intensity",
+                "highest-intensity",
+                "lowest-intensity",
+                "average-distance"
+            ];
+
+            statIds.forEach(id => {
+                document.getElementById(id).textContent = "Unavailable";
+            });
+
+            statsMessage.textContent =
+                "Unable to load statistics. Please check the frame statistics route in app.py.";
+
+        });
+
+});
+</script>
+{% endif %}
+
+{% endblock %}

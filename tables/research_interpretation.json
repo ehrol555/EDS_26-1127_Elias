@@ -1,0 +1,26 @@
+[
+    {
+        "title": "1. General Observation",
+        "content": "The dataset contains 18,489,600 LiDAR measurements collected across 107 unique frames.\n\nThe analysis examines the relationship between measurement distance and raw return intensity."
+    },
+    {
+        "title": "2. Distance and Intensity",
+        "content": "The highest average intensity was recorded in the [3, 4) distance interval, with an average intensity of 1912.94 from 3,325,354 measurements.\n\nThe lowest average intensity was recorded in the [50, 51) distance interval, with an average intensity of 61.68 from 17,831 measurements."
+    },
+    {
+        "title": "3. Distance-Based Pattern",
+        "content": "Average intensity reached its highest observed value in the [3, 4) distance interval.\n\nThe summarized results show that average intensity initially increases across the shorter distance intervals and generally decreases after the observed peak. This pattern does not mean that every consecutive interval follows the same trend."
+    },
+    {
+        "title": "4. Pearson Correlation",
+        "content": "The Pearson correlation coefficient between measurement range and raw intensity is -0.5458.\n\nThis indicates a moderately strong negative linear association. As measurement range increases, raw intensity generally tends to decrease across the pooled dataset."
+    },
+    {
+        "title": "5. Research Limitation",
+        "content": "The dataset contains measurement range and raw intensity values. Raw intensity is not a direct measurement of LiDAR confidence.\n\nThe correlation describes a pooled linear association. It does not establish causation, and differences between individual frames may influence the overall relationship."
+    },
+    {
+        "title": "6. Conclusion",
+        "content": "The analysis identified a moderately strong negative linear association between measurement range and raw return intensity, with a Pearson correlation coefficient of -0.5458.\n\nThe distance-bin summary also shows that average intensity reaches its highest observed value in the [3, 4) interval before generally decreasing at greater distances."
+    }
+]

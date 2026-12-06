@@ -1,0 +1,555 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dataset & Analysis | LiDAR Research System{% endblock %}
+
+{% block content %}
+
+<style>
+    .dataset-header {
+        margin-bottom: 30px;
+    }
+
+    .dataset-header h1 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 30px;
+        font-weight: 700;
+        color: #4A1425;
+    }
+
+    .dataset-header p {
+        color: #68717D;
+        font-size: 15px;
+    }
+
+    .section-heading {
+        font-family: 'Poppins', sans-serif;
+        font-size: 20px;
+        font-weight: 600;
+        color: #4A1425;
+        border-left: 4px solid #701C35;
+        padding-left: 12px;
+        margin: 30px 0 18px;
+    }
+
+    .stat-card {
+        background: #FFFFFF;
+        border: 1px solid #E1E3E6;
+        border-top: 3px solid #701C35;
+        border-radius: 10px;
+        padding: 20px;
+        height: 100%;
+        box-shadow: 0 3px 12px rgba(74, 20, 37, 0.05);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 7px 18px rgba(74, 20, 37, 0.10);
+    }
+
+    .stat-label {
+        color: #68717D;
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 10px;
+    }
+
+    .stat-value {
+        font-family: 'Poppins', sans-serif;
+        font-size: 24px;
+        font-weight: 700;
+        color: #4A1425;
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .stat-description {
+        color: #68717D;
+        font-size: 12px;
+        margin-top: 8px;
+        margin-bottom: 0;
+    }
+
+    .content-card {
+        background: #FFFFFF;
+        border: 1px solid #E1E3E6;
+        border-radius: 10px;
+        padding: 22px;
+        box-shadow: 0 3px 12px rgba(74, 20, 37, 0.05);
+    }
+
+    .content-card h5 {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 600;
+        color: #4A1425;
+        margin-bottom: 16px;
+    }
+
+    .cleaning-list {
+        padding-left: 20px;
+        color: #46505C;
+        line-height: 2;
+        margin-bottom: 0;
+    }
+
+    .filter-card {
+        background: #FFFFFF;
+        border: 1px solid #E1E3E6;
+        border-radius: 10px;
+        padding: 24px;
+        box-shadow: 0 3px 12px rgba(74, 20, 37, 0.05);
+    }
+
+    .form-label {
+        color: #4A1425;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .form-control,
+    .form-select {
+        border-radius: 7px;
+        border-color: #D5D8DD;
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #701C35;
+        box-shadow: 0 0 0 0.2rem rgba(112, 28, 53, 0.15);
+    }
+
+    .btn-maroon {
+        background: #701C35;
+        color: #FFFFFF;
+        border: 1px solid #701C35;
+        border-radius: 7px;
+        padding: 9px 18px;
+    }
+
+    .btn-maroon:hover {
+        background: #4A1425;
+        border-color: #4A1425;
+        color: #FFFFFF;
+    }
+
+    .btn-light-maroon {
+        background: #F3E9ED;
+        color: #4A1425;
+        border: 1px solid #E1C9D2;
+        border-radius: 7px;
+        padding: 9px 18px;
+        font-weight: 600;
+    }
+
+    .btn-light-maroon:hover {
+        background: #E8D5DD;
+        color: #4A1425;
+    }
+
+    .btn-outline-maroon {
+        background: transparent;
+        color: #701C35;
+        border: 1px solid #701C35;
+        border-radius: 7px;
+        padding: 9px 18px;
+    }
+
+    .btn-outline-maroon:hover {
+        background: #701C35;
+        color: #FFFFFF;
+    }
+
+    .results-card {
+        background: #4A1425;
+        color: #FFFFFF;
+        border-radius: 10px;
+        padding: 22px;
+        box-shadow: 0 3px 12px rgba(74, 20, 37, 0.10);
+    }
+
+    .results-card .stat-label {
+        color: #E5D8DE;
+    }
+
+    .results-card .stat-value {
+        color: #FFFFFF;
+        font-size: 28px;
+    }
+
+    .results-card p {
+        color: #F1E9ED;
+        font-size: 13px;
+    }
+
+    .table-container {
+        background: #FFFFFF;
+        border: 1px solid #E1E3E6;
+        border-radius: 10px;
+        padding: 15px;
+        box-shadow: 0 3px 12px rgba(74, 20, 37, 0.05);
+    }
+
+    .table {
+        font-size: 13px;
+        vertical-align: middle;
+        margin-bottom: 0;
+    }
+
+    .table thead th {
+        background: #4A1425;
+        color: #FFFFFF;
+        font-weight: 600;
+        padding: 13px;
+        border-color: #6B3447;
+        white-space: nowrap;
+    }
+
+    .table tbody td {
+        padding: 11px;
+        color: #46505C;
+    }
+
+    .table tbody tr:hover td {
+        background: #F3E9ED;
+    }
+
+    .page-divider {
+        border-color: #E1E3E6;
+        margin: 30px 0;
+    }
+
+    @media (max-width: 576px) {
+        .dataset-header h1 {
+            font-size: 24px;
+        }
+
+        .stat-value {
+            font-size: 21px;
+        }
+    }
+</style>
+
+<div class="container mt-4 mb-5">
+
+    <!-- PAGE HEADER -->
+    <div class="dataset-header">
+        <h1>LiDAR Dataset & Analysis</h1>
+        <p>
+            Preview and data-quality assessment of the processed LiDAR dataset.
+        </p>
+    </div>
+
+    <!-- DATASET OVERVIEW -->
+    <h3 class="section-heading">Dataset Overview</h3>
+
+    <div class="row g-3">
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-label">Total Measurements</div>
+                <h3 class="stat-value">
+                    {{ "{:,}".format(quality.total_measurements) }}
+                </h3>
+                <p class="stat-description">Recorded measurements</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-label">Unique Frames</div>
+                <h3 class="stat-value">{{ quality.unique_frames }}</h3>
+                <p class="stat-description">Available LiDAR frames</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-label">Missing Values</div>
+                <h3 class="stat-value">
+                    {{ "{:,}".format(quality.missing_values) }}
+                </h3>
+                <p class="stat-description">Missing required data values</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- DATA QUALITY -->
+    <h3 class="section-heading">Data Quality Assessment</h3>
+
+    <div class="row g-3">
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-label">Zero Intensity Measurements</div>
+                <h3 class="stat-value">
+                    {{ "{:,}".format(quality.zero_intensity) }}
+                </h3>
+                <p class="stat-description">
+                    {{ quality.zero_intensity_percentage }}% of measurements
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-label">Range Below 0.1 Meter</div>
+                <h3 class="stat-value">
+                    {{ "{:,}".format(quality.very_short_range) }}
+                </h3>
+                <p class="stat-description">
+                    {{ quality.very_short_range_percentage }}% of measurements
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-label">Exactly Zero Range</div>
+                <h3 class="stat-value">
+                    {{ "{:,}".format(quality.zero_range) }}
+                </h3>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-label">Duplicate Records</div>
+                <h3 class="stat-value">
+                    {{ "{:,}".format(quality.duplicate_rows) }}
+                </h3>
+                <p class="stat-description">
+                    Based on frame, range, and intensity fields
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- DATA CLEANING SUMMARY -->
+    <h3 class="section-heading">Data Cleaning Summary</h3>
+
+    <p class="text-muted mb-3">
+        Summary of measurements inspected and retained during initial validation.
+    </p>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-6 col-lg-3">
+            <div class="stat-card">
+                <div class="stat-label">Original Measurements</div>
+                <h3 class="stat-value">
+                    {{ "{:,}".format(quality.total_measurements) }}
+                </h3>
+            </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <div class="stat-card">
+                <div class="stat-label">Retained Measurements</div>
+                <h3 class="stat-value">
+                    {{ "{:,}".format(quality.retained_measurements) }}
+                </h3>
+            </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <div class="stat-card">
+                <div class="stat-label">Excluded Measurements</div>
+                <h3 class="stat-value">
+                    {{ "{:,}".format(quality.excluded_measurements) }}
+                </h3>
+            </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <div class="stat-card">
+                <div class="stat-label">Duplicate Records</div>
+                <h3 class="stat-value">
+                    {{ "{:,}".format(quality.duplicate_rows) }}
+                </h3>
+                <p class="stat-description">Flagged, not removed</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- CLEANING PROCEDURE -->
+    <div class="content-card mb-4">
+        <h5>Cleaning Procedure</h5>
+
+        <ul class="cleaning-list">
+            <li>Missing values are checked.</li>
+            <li>Measurements with zero or negative range are considered invalid.</li>
+            <li>Negative intensity values are considered invalid.</li>
+            <li>Zero-intensity measurements are flagged but retained.</li>
+            <li>Very short-range measurements are flagged but retained.</li>
+            <li>Duplicate records are identified but not automatically removed.</li>
+        </ul>
+    </div>
+
+    <!-- DATASET FILTERS -->
+    <h3 class="section-heading">Dataset Filters</h3>
+
+    <p class="text-muted mb-3">
+        Filter LiDAR measurements by distance and frame.
+    </p>
+
+    <div class="filter-card mb-4">
+
+        <form method="GET" action="{{ url_for('dataset') }}">
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+                    <label for="min_range" class="form-label">
+                        Minimum Range (meters)
+                    </label>
+
+                    <input
+                        type="number"
+                        step="0.001"
+                        min="0"
+                        name="min_range"
+                        id="min_range"
+                        class="form-control"
+                        value="{{ min_range }}"
+                        required
+                    >
+                </div>
+
+                <div class="col-md-4">
+                    <label for="max_range" class="form-label">
+                        Maximum Range (meters)
+                    </label>
+
+                    <input
+                        type="number"
+                        step="0.001"
+                        min="0"
+                        name="max_range"
+                        id="max_range"
+                        class="form-control"
+                        value="{{ max_range }}"
+                        required
+                    >
+                </div>
+
+                <div class="col-md-4">
+                    <label for="frame_id" class="form-label">
+                        Select LiDAR Frame
+                    </label>
+
+                    <select name="frame_id" id="frame_id" class="form-select">
+                        <option value="">All Frames</option>
+
+                        {% for frame in available_frames %}
+                        <option
+                            value="{{ frame }}"
+                            {% if selected_frame == frame %}selected{% endif %}
+                        >
+                            {{ frame }}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="mt-4 d-flex flex-wrap gap-2">
+
+                <button type="submit" class="btn btn-maroon">
+                    Apply Filters
+                </button>
+
+                <a href="{{ url_for('dataset') }}" class="btn btn-outline-maroon">
+                    Reset Filters
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- FILTER RESULTS -->
+    <div class="results-card mb-4">
+
+        <div class="stat-label">Matching Measurements</div>
+
+        <h3 class="stat-value">
+            {{ "{:,}".format(filtered_count) }}
+        </h3>
+
+        <p class="mb-1">
+            Range: {{ min_range }} m to {{ max_range }} m
+        </p>
+
+        {% if selected_frame %}
+        <p class="mb-1">Selected Frame: {{ selected_frame }}</p>
+        {% else %}
+        <p class="mb-1">Frame Selection: All Frames</p>
+        {% endif %}
+
+        <p class="mb-0">
+            Only the first 10 matching rows are displayed below.
+        </p>
+
+    </div>
+
+    <!-- DATASET PREVIEW -->
+    <h3 class="section-heading">Dataset Preview</h3>
+
+    <div class="table-container">
+
+        <div class="table-responsive">
+
+            <table class="table table-striped table-bordered table-sm">
+
+                <thead>
+                    <tr>
+                        {% for column in columns %}
+                        <th>{{ column }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for row in rows %}
+                    <tr>
+                        {% for value in row %}
+                        <td>{{ value }}</td>
+                        {% endfor %}
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="{{ columns|length }}" class="text-center py-4">
+                            No measurements found for the selected filters.
+                        </td>
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- NAVIGATION -->
+    <hr class="page-divider">
+
+    <a href="{{ url_for('dashboard') }}" class="btn btn-light-maroon">
+        Back to Dashboard
+    </a>
+
+</div>
+
+{% endblock %}

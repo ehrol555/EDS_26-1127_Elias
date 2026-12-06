@@ -1,0 +1,574 @@
+
+{% extends "base.html" %}
+
+{% block title %}Data Cleaning | LiDAR Research System{% endblock %}
+
+{% block content %}
+
+<style>
+    .cleaning-container {
+        padding: 35px 0;
+    }
+
+    .cleaning-header {
+        margin-bottom: 28px;
+    }
+
+    .cleaning-header h1 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 30px;
+        font-weight: 700;
+        color: #4A1425;
+        margin-bottom: 8px;
+    }
+
+    .cleaning-header p {
+        color: #68717D;
+        margin-bottom: 0;
+    }
+
+    .cleaning-card {
+        background: #FFFFFF;
+        border: none;
+        border-radius: 12px;
+        padding: 22px;
+        height: 100%;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    }
+
+    .section-title {
+        font-family: 'Poppins', sans-serif;
+        font-size: 19px;
+        font-weight: 600;
+        color: #4A1425;
+        margin-bottom: 18px;
+    }
+
+    .metric-label {
+        color: #68717D;
+        font-size: 13px;
+        margin-bottom: 7px;
+    }
+
+    .metric-value {
+        font-family: 'Poppins', sans-serif;
+        font-size: 25px;
+        font-weight: 700;
+        color: #4A1425;
+        overflow-wrap: anywhere;
+    }
+
+    .metric-description {
+        color: #8A929B;
+        font-size: 11px;
+        margin-top: 5px;
+    }
+
+    .quality-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 13px 0;
+        border-bottom: 1px solid #ECEDEF;
+    }
+
+    .quality-item:last-child {
+        border-bottom: none;
+    }
+
+    .quality-label {
+        color: #343A40;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .quality-value {
+        color: #4A1425;
+        font-weight: 700;
+        text-align: right;
+    }
+
+    .rule-card {
+        background: #FAF8F9;
+        border: 1px solid #E8DDE1;
+        border-radius: 9px;
+        padding: 15px;
+        height: 100%;
+    }
+
+    .rule-card h6 {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 7px;
+    }
+
+    .rule-card p {
+        color: #68717D;
+        font-size: 13px;
+        margin-bottom: 0;
+    }
+
+    .cleaning-note {
+        background: #F3E9ED;
+        border-left: 4px solid #701C35;
+        padding: 15px 18px;
+        border-radius: 7px;
+        color: #4A1425;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .status-text {
+        color: #68717D;
+        font-size: 12px;
+    }
+
+    .retention-percentage {
+        font-family: 'Poppins', sans-serif;
+        font-size: 20px;
+        font-weight: 700;
+        color: #4A1425;
+    }
+
+    .retention-progress {
+        height: 14px;
+        background-color: #E8DDE1;
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+    .retention-progress .progress-bar {
+        background-color: #701C35;
+        border-radius: 20px;
+    }
+
+    .chart-container {
+        position: relative;
+        width: 100%;
+        height: 280px;
+    }
+
+    @media (max-width: 768px) {
+        .cleaning-header h1 {
+            font-size: 25px;
+        }
+
+        .metric-value {
+            font-size: 22px;
+        }
+
+        .chart-container {
+            height: 250px;
+        }
+    }
+</style>
+
+<div class="container cleaning-container">
+
+    <!-- PAGE HEADER -->
+    <div class="cleaning-header">
+        <h1>Data Cleaning Report</h1>
+        <p>
+            Overview of the LiDAR dataset's data quality,
+            validation, and cleaning procedures.
+        </p>
+    </div>
+
+    <!-- DATASET OVERVIEW -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-lg-3 col-md-6">
+            <div class="cleaning-card">
+                <div class="metric-label">Total Measurements</div>
+                <div class="metric-value">
+                    {{ "{:,}".format(quality.total_measurements) }}
+                </div>
+                <div class="metric-description">
+                    Measurements inspected
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="cleaning-card">
+                <div class="metric-label">Unique Frames</div>
+                <div class="metric-value">
+                    {{ "{:,}".format(quality.unique_frames) }}
+                </div>
+                <div class="metric-description">
+                    Frames identified in the dataset
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="cleaning-card">
+                <div class="metric-label">Retained Measurements</div>
+                <div class="metric-value">
+                    {{ "{:,}".format(quality.retained_measurements) }}
+                </div>
+                <div class="metric-description">
+                    Measurements satisfying validation rules
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="cleaning-card">
+                <div class="metric-label">Excluded Measurements</div>
+                <div class="metric-value">
+                    {{ "{:,}".format(quality.excluded_measurements) }}
+                </div>
+                <div class="metric-description">
+                    Measurements not satisfying validation rules
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- DATA RETENTION OVERVIEW -->
+    {% set retention_percentage = (quality.retained_measurements / quality.total_measurements * 100) if quality.total_measurements else 0 %}
+
+    <div class="cleaning-card mb-4">
+
+        <h5 class="section-title">Data Retention Overview</h5>
+
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="metric-label mb-0">
+                Retained Measurements
+            </span>
+
+            <span class="retention-percentage">
+                {{ "%.2f"|format(retention_percentage) }}%
+            </span>
+        </div>
+
+        <div class="progress retention-progress">
+            <div class="progress-bar"
+                 role="progressbar"
+                 style="width: {{ retention_percentage }}%;"
+                 aria-valuenow="{{ retention_percentage }}"
+                 aria-valuemin="0"
+                 aria-valuemax="100">
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between mt-3">
+            <small class="text-secondary">
+                Retained: {{ "{:,}".format(quality.retained_measurements) }}
+            </small>
+
+            <small class="text-secondary">
+                Excluded: {{ "{:,}".format(quality.excluded_measurements) }}
+            </small>
+        </div>
+
+    </div>
+
+    <!-- DATA QUALITY DISTRIBUTION -->
+    <div class="cleaning-card mb-4">
+
+        <h5 class="section-title">Data Quality Distribution</h5>
+
+        <p class="status-text mb-4">
+            Comparison of flagged readings and duplicate records
+            identified during dataset inspection.
+        </p>
+
+        <div class="row g-4">
+
+            <!-- QUALITY FLAGS CHART -->
+            <div class="col-lg-6">
+
+                <h6 class="mb-3">Measurement Quality Flags</h6>
+
+                <div class="chart-container">
+                    <canvas id="qualityFlagsChart"></canvas>
+                </div>
+
+            </div>
+
+            <!-- DUPLICATE RECORDS CHART -->
+            <div class="col-lg-6">
+
+                <h6 class="mb-3">Duplicate Records</h6>
+
+                <div class="chart-container">
+                    <canvas id="duplicateRecordsChart"></canvas>
+                </div>
+
+            </div>
+
+        </div>
+
+        <p class="status-text mt-3 mb-0">
+            Note: These categories may overlap. They should not be
+            added together to calculate the total number of affected
+            measurements.
+        </p>
+
+    </div>
+
+    <!-- DATA QUALITY INDICATORS -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-lg-6">
+            <div class="cleaning-card">
+
+                <h5 class="section-title">Data Quality Indicators</h5>
+
+                <div class="quality-item">
+                    <span class="quality-label">Missing Values</span>
+                    <span class="quality-value">
+                        {{ "{:,}".format(quality.missing_values) }}
+                    </span>
+                </div>
+
+                <div class="quality-item">
+                    <span class="quality-label">Rows with Missing Values</span>
+                    <span class="quality-value">
+                        {{ "{:,}".format(quality.missing_rows) }}
+                    </span>
+                </div>
+
+                <div class="quality-item">
+                    <span class="quality-label">Zero-Intensity Readings</span>
+                    <span class="quality-value">
+                        {{ "{:,}".format(quality.zero_intensity) }}
+                    </span>
+                </div>
+
+                <div class="quality-item">
+                    <span class="quality-label">Zero-Intensity Percentage</span>
+                    <span class="quality-value">
+                        {{ quality.zero_intensity_percentage }}%
+                    </span>
+                </div>
+
+                <div class="quality-item">
+                    <span class="quality-label">Very Short-Range Readings</span>
+                    <span class="quality-value">
+                        {{ "{:,}".format(quality.very_short_range) }}
+                    </span>
+                </div>
+
+                <div class="quality-item">
+                    <span class="quality-label">Very Short-Range Percentage</span>
+                    <span class="quality-value">
+                        {{ quality.very_short_range_percentage }}%
+                    </span>
+                </div>
+
+                <div class="quality-item">
+                    <span class="quality-label">Zero-Range Readings</span>
+                    <span class="quality-value">
+                        {{ "{:,}".format(quality.zero_range) }}
+                    </span>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="cleaning-card">
+
+                <h5 class="section-title">Validation Results</h5>
+
+                <div class="quality-item">
+                    <span class="quality-label">Invalid Range Rows</span>
+                    <span class="quality-value">
+                        {{ "{:,}".format(quality.invalid_range_rows) }}
+                    </span>
+                </div>
+
+                <div class="quality-item">
+                    <span class="quality-label">Invalid Intensity Rows</span>
+                    <span class="quality-value">
+                        {{ "{:,}".format(quality.invalid_intensity_rows) }}
+                    </span>
+                </div>
+
+                <div class="quality-item">
+                    <span class="quality-label">Duplicate Rows</span>
+                    <span class="quality-value">
+                        {{ "{:,}".format(quality.duplicate_rows) }}
+                    </span>
+                </div>
+
+                <div class="quality-item">
+                    <span class="quality-label">Retained Measurements</span>
+                    <span class="quality-value">
+                        {{ "{:,}".format(quality.retained_measurements) }}
+                    </span>
+                </div>
+
+                <div class="quality-item">
+                    <span class="quality-label">Excluded Measurements</span>
+                    <span class="quality-value">
+                        {{ "{:,}".format(quality.excluded_measurements) }}
+                    </span>
+                </div>
+
+                <p class="status-text mt-3 mb-0">
+                    Duplicate readings are counted for reporting
+                    and are not automatically removed.
+                </p>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- CLEANING RULES -->
+    <div class="cleaning-card mb-4">
+
+        <h5 class="section-title">Applied Data Cleaning Rules</h5>
+
+        <div class="row g-3">
+
+            {% for rule, description in quality.cleaning_rules.items() %}
+
+            <div class="col-lg-4 col-md-6">
+                <div class="rule-card">
+                    <h6>
+                        {{ rule.replace("_", " ").title() }}
+                    </h6>
+
+                    <p>{{ description }}</p>
+                </div>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    <!-- INTERPRETATION NOTE -->
+    <div class="cleaning-note">
+        <strong>Data Cleaning Note:</strong>
+        The cleaning process checks for missing values, invalid range
+        and intensity readings, zero-intensity readings, very short-range
+        measurements, and duplicate records. Zero-intensity and
+        very short-range readings are flagged but retained, while
+        duplicate records are counted without automatic removal.
+        Only rows that fail the required validation conditions are
+        excluded from the retained measurements.
+    </div>
+
+</div>
+
+<!-- CHART.JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    // Measurement Quality Flags
+    const qualityFlagsCanvas = document.getElementById(
+        'qualityFlagsChart'
+    );
+
+    new Chart(qualityFlagsCanvas, {
+        type: 'bar',
+
+        data: {
+            labels: [
+                'Zero Intensity',
+                'Very Short Range',
+                'Invalid Range',
+                'Invalid Intensity'
+            ],
+
+            datasets: [{
+                label: 'Number of Readings',
+
+                data: [
+                    {{ quality.zero_intensity | tojson }},
+                    {{ quality.very_short_range | tojson }},
+                    {{ quality.invalid_range_rows | tojson }},
+                    {{ quality.invalid_intensity_rows | tojson }}
+                ],
+
+                backgroundColor: [
+                    '#701C35',
+                    '#A64D68',
+                    '#C17B91',
+                    '#D8A9B7'
+                ],
+
+                borderRadius: 6,
+                barThickness: 28
+            }]
+        },
+
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+
+            scales: {
+                x: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    }
+                }
+            }
+        }
+    });
+
+
+    // Duplicate Records
+    const duplicateRecordsCanvas = document.getElementById(
+        'duplicateRecordsChart'
+    );
+
+    new Chart(duplicateRecordsCanvas, {
+        type: 'bar',
+
+        data: {
+            labels: ['Duplicate Records'],
+
+            datasets: [{
+                label: 'Number of Records',
+
+                data: [
+                    {{ quality.duplicate_rows | tojson }}
+                ],
+
+                backgroundColor: '#701C35',
+                borderRadius: 6,
+                barThickness: 35
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    }
+                }
+            }
+        }
+    });
+</script>
+
+{% endblock %}

@@ -1,0 +1,14 @@
+{
+    "dataset": "lidar_dataset.csv",
+    "total_valid_measurements": 18489600,
+    "expected_frames": 107,
+    "independently_analyzed_frames": 107,
+    "summary_frames": 107,
+    "frame_count_matches": true,
+    "measurement_counts_match": true,
+    "correlation_matches": true,
+    "maximum_absolute_correlation_difference": 0.0,
+    "missing_frames": [],
+    "extra_frames": [],
+    "validation_passed": true
+}

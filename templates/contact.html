@@ -1,0 +1,234 @@
+
+{% extends "base.html" %}
+
+{% block title %}Contact Us | LiDAR Research System{% endblock %}
+
+{% block content %}
+
+<style>
+    .contact-header {
+        margin-bottom: 30px;
+    }
+
+    .contact-header h1 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 30px;
+        font-weight: 700;
+        color: #4A1425;
+    }
+
+    .contact-header p {
+        color: #68717D;
+    }
+
+    .contact-card {
+        background: #FFFFFF;
+        border: 1px solid #E1E3E6;
+        border-radius: 14px;
+        padding: 30px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+        height: 100%;
+    }
+
+    .contact-card h4 {
+        color: #4A1425;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    .form-label {
+        color: #4A1425;
+        font-weight: 600;
+    }
+
+    .form-control {
+        border: 1px solid #D9DDE2;
+        border-radius: 8px;
+        padding: 11px 13px;
+    }
+
+    .form-control:focus {
+        border-color: #701C35;
+        box-shadow: 0 0 0 0.2rem rgba(112, 28, 53, 0.12);
+    }
+
+    .contact-btn {
+        background: #701C35;
+        color: #FFFFFF;
+        border: none;
+        border-radius: 8px;
+        padding: 11px 22px;
+        font-weight: 600;
+        transition: 0.2s;
+    }
+
+    .contact-btn:hover {
+        background: #4A1425;
+        color: #FFFFFF;
+    }
+
+    .contact-info {
+        background: #F3E9ED;
+        border-radius: 10px;
+        padding: 18px;
+        margin-bottom: 15px;
+    }
+
+    .contact-info strong {
+        color: #4A1425;
+    }
+
+    .contact-info p {
+        color: #68717D;
+        margin-bottom: 0;
+    }
+
+    .required-note {
+        color: #68717D;
+        font-size: 13px;
+    }
+</style>
+
+<div class="container mt-4 mb-5">
+
+    <div class="contact-header">
+        <h1>Contact Us</h1>
+        <p>
+            Have questions, suggestions, or concerns about our
+            LiDAR research project? Send us an inquiry.
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- Contact Information -->
+        <div class="col-lg-4">
+
+            <div class="contact-card">
+
+                <h4>Get in Touch</h4>
+
+                <p class="text-muted">
+                    We welcome questions and feedback regarding
+                    the LiDAR Research System.
+                </p>
+
+                <div class="contact-info">
+                    <strong>Research Project</strong>
+                    <p>LiDAR Statistical Analysis</p>
+                </div>
+
+                <div class="contact-info">
+                    <strong>Institution</strong>
+                    <p>Technological University of the Philippines</p>
+                </div>
+
+                <div class="contact-info">
+                    <strong>Email</strong>
+                    <p>
+                        <a href="mailto:ehroldeenelias25@gmail.com"
+                           style="color: #701C35;">
+                            ehroldeenelias25@gmail.com
+                        </a>
+                    </p>
+                </div>
+
+                <hr>
+
+                <h5 style="color: #4A1425;">
+                    Response Information
+                </h5>
+
+                <p class="text-muted small">
+                    Your inquiry will be stored in our research
+                    system database for review by the project team.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Inquiry Form -->
+        <div class="col-lg-8">
+
+            <div class="contact-card">
+
+                <h4>Send an Inquiry</h4>
+
+                <p class="required-note">
+                    Please complete all fields marked as required.
+                </p>
+
+                <form method="POST" action="{{ url_for('contact') }}">
+
+                    {{ form.hidden_tag() }}
+
+                    <div class="mb-3">
+                        {{ form.full_name.label(class="form-label") }}
+
+                        {{ form.full_name(
+                            class="form-control",
+                            placeholder="Enter your full name"
+                        ) }}
+
+                        {% for error in form.full_name.errors %}
+                            <small class="text-danger">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form.email.label(class="form-label") }}
+
+                        {{ form.email(
+                            class="form-control",
+                            placeholder="Enter your email address"
+                        ) }}
+
+                        {% for error in form.email.errors %}
+                            <small class="text-danger">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form.subject.label(class="form-label") }}
+
+                        {{ form.subject(
+                            class="form-control",
+                            placeholder="What is your inquiry about?"
+                        ) }}
+
+                        {% for error in form.subject.errors %}
+                            <small class="text-danger">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+
+                    <div class="mb-4">
+                        {{ form.message.label(class="form-label") }}
+
+                        {{ form.message(
+                            class="form-control",
+                            rows="6",
+                            placeholder="Write your message here..."
+                        ) }}
+
+                        {% for error in form.message.errors %}
+                            <small class="text-danger">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+
+                    {{ form.submit(
+                        class="btn contact-btn",
+                        value="Submit Inquiry"
+                    ) }}
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

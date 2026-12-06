@@ -1,0 +1,155 @@
+
+{% extends 'base.html' %}
+
+{% block title %}About | LiDAR Research System{% endblock %}
+
+{% block content %}
+
+<style>
+    .about-header h1 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 30px;
+        font-weight: 700;
+        color: #4A1425;
+    }
+
+    .about-header p {
+        color: #68717D;
+        font-size: 15px;
+    }
+
+    .about-card {
+        background: #FFFFFF;
+        border: 1px solid #E1E3E6;
+        border-top: 4px solid #701C35;
+        border-radius: 12px;
+        padding: 28px;
+        box-shadow: 0 4px 15px rgba(74, 20, 37, 0.05);
+        margin-bottom: 22px;
+    }
+
+    .about-card h3 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 19px;
+        font-weight: 600;
+        color: #4A1425;
+        border-left: 4px solid #701C35;
+        padding-left: 12px;
+        margin-bottom: 18px;
+    }
+
+    .about-card p {
+        color: #68717D;
+        font-size: 14px;
+        line-height: 1.8;
+        margin-bottom: 0;
+    }
+
+    .about-highlight {
+        background: #F3E9ED;
+        border-left: 4px solid #701C35;
+        border-radius: 8px;
+        padding: 20px;
+        margin-top: 15px;
+    }
+
+    .about-highlight p {
+        color: #4A1425;
+        font-weight: 500;
+    }
+
+    .about-list {
+        padding-left: 20px;
+        margin-bottom: 0;
+        color: #68717D;
+        font-size: 14px;
+        line-height: 2;
+    }
+
+    @media (max-width: 576px) {
+        .about-header h1 {
+            font-size: 24px;
+        }
+
+        .about-card {
+            padding: 20px;
+        }
+    }
+</style>
+
+<div class="container mt-4 mb-5">
+
+    <!-- PAGE HEADER -->
+    <div class="about-header mb-4">
+        <h1>About the Research System</h1>
+        <p>Learn more about the purpose and features of this LiDAR research platform.</p>
+    </div>
+
+    <!-- PROJECT OVERVIEW -->
+    <div class="about-card">
+        <h3>Project Overview</h3>
+
+        <p>
+            The LiDAR Research System is a web-based platform developed using
+            Flask to support the statistical analysis and visualization of
+            LiDAR measurement data. It provides an organized environment
+            for viewing datasets, examining measurement patterns, and
+            presenting research findings.
+        </p>
+
+        <div class="about-highlight">
+            <p>
+                The system focuses on examining the relationship between
+                LiDAR measurement range and raw return intensity through
+                statistical analysis and data visualization.
+            </p>
+        </div>
+    </div>
+
+    <!-- RESEARCH OBJECTIVE -->
+    <div class="about-card">
+        <h3>Research Objective</h3>
+
+        <p>
+            The project aims to analyze LiDAR return intensity in relation
+            to measurement range. Through statistical methods, the research
+            examines patterns, distributions, and possible relationships
+            within the collected measurements.
+        </p>
+    </div>
+
+    <!-- SYSTEM FEATURES -->
+    <div class="about-card">
+        <h3>System Features</h3>
+
+        <ul class="about-list">
+            <li>Dashboard for viewing statistical summaries.</li>
+            <li>Dataset preview and data-quality assessment.</li>
+            <li>Graphs and visualizations of LiDAR measurements.</li>
+            <li>Research interpretation and statistical findings.</li>
+            <li>Student record management.</li>
+            <li>User authentication and database integration.</li>
+        </ul>
+    </div>
+
+    <!-- TECHNOLOGIES -->
+    <div class="about-card">
+        <h3>Technologies Used</h3>
+
+        <ul class="about-list">
+            <li><strong>Python</strong> – Main programming language.</li>
+            <li><strong>Flask</strong> – Web application framework.</li>
+            <li><strong>Pandas</strong> – Dataset processing and analysis.</li>
+            <li><strong>Matplotlib</strong> – Statistical data visualization.</li>
+            <li><strong>HTML and CSS</strong> – Website structure and design.</li>
+            <li><strong>Bootstrap</strong> – Responsive interface components.</li>
+        </ul>
+    </div>
+
+    <p class="text-muted small mt-4">
+        LiDAR Research System | Statistical Analysis and Data Visualization
+    </p>
+
+</div>
+
+{% endblock %}

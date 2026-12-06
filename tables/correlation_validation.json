@@ -1,0 +1,10 @@
+{
+    "dataset": "lidar_dataset.csv",
+    "valid_measurements": 18489600,
+    "independent_pearson_correlation": -0.5457705418224539,
+    "previous_pearson_correlation": -0.5457705418224518,
+    "absolute_difference": 2.1094237467877974e-15,
+    "tolerance": 1e-10,
+    "correlation_matches": true,
+    "validation_passed": true
+}

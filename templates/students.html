@@ -1,0 +1,263 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Students | LiDAR Research System{% endblock %}
+
+{% block content %}
+
+<style>
+    .students-header h1 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 30px;
+        font-weight: 700;
+        color: #4A1425;
+    }
+
+    .students-header p {
+        color: #68717D;
+        font-size: 15px;
+    }
+
+    .section-heading {
+        font-family: 'Poppins', sans-serif;
+        font-size: 19px;
+        font-weight: 600;
+        color: #4A1425;
+        border-left: 4px solid #701C35;
+        padding-left: 12px;
+        margin-bottom: 20px;
+    }
+
+    .content-card {
+        background: #FFFFFF;
+        border: 1px solid #E1E3E6;
+        border-top: 4px solid #701C35;
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0 4px 15px rgba(74, 20, 37, 0.05);
+        height: 100%;
+    }
+
+    .form-label {
+        color: #4A1425;
+        font-weight: 600;
+        font-size: 13px;
+    }
+
+    .form-control {
+        border: 1px solid #D5D8DC;
+        border-radius: 7px;
+        padding: 11px 13px;
+        font-size: 14px;
+    }
+
+    .form-control:focus {
+        border-color: #701C35;
+        box-shadow: 0 0 0 0.2rem rgba(112, 28, 53, 0.12);
+    }
+
+    .btn-maroon {
+        background: #701C35;
+        color: #FFFFFF;
+        border: 1px solid #701C35;
+        border-radius: 7px;
+        padding: 10px 18px;
+        font-weight: 500;
+        transition: 0.2s ease;
+    }
+
+    .btn-maroon:hover {
+        background: #4A1425;
+        border-color: #4A1425;
+        color: #FFFFFF;
+    }
+
+    .student-table {
+        font-size: 14px;
+        vertical-align: middle;
+    }
+
+    .student-table thead th {
+        background: #4A1425;
+        color: #FFFFFF;
+        padding: 14px;
+        font-weight: 500;
+        white-space: nowrap;
+        border: none;
+    }
+
+    .student-table tbody td {
+        padding: 13px 14px;
+        color: #4B5563;
+    }
+
+    .student-table tbody tr:hover {
+        background: #F3E9ED;
+    }
+
+    .btn-delete {
+        color: #A12635;
+        background: #FCEEEF;
+        border: 1px solid #EBC9CE;
+        border-radius: 6px;
+        padding: 5px 11px;
+        font-size: 12px;
+        font-weight: 600;
+        transition: 0.2s ease;
+        cursor: pointer;
+    }
+
+    .btn-delete:hover {
+        background: #A12635;
+        border-color: #A12635;
+        color: #FFFFFF;
+    }
+
+    .empty-state {
+        text-align: center;
+        color: #87909B;
+        padding: 30px 15px !important;
+    }
+
+    .page-divider {
+        border-color: #E1E3E6;
+        margin: 30px 0;
+    }
+
+    @media (max-width: 576px) {
+        .students-header h1 {
+            font-size: 24px;
+        }
+
+        .content-card {
+            padding: 18px;
+        }
+    }
+</style>
+
+<div class="container mt-4 mb-5">
+
+    <!-- PAGE HEADER -->
+    <div class="students-header mb-4">
+        <h1>Student Management</h1>
+        <p>Manage and organize the registered students in the research system.</p>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- ADD STUDENT FORM -->
+        <div class="col-lg-4">
+            <div class="content-card">
+
+                <h3 class="section-heading">Add New Student</h3>
+
+                <form method="POST" action="{{ url_for('add_student') }}">
+
+                    <!-- CSRF TOKEN -->
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                    <div class="mb-3">
+                        <label class="form-label" for="name">Full Name</label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="name"
+                            name="name"
+                            placeholder="Enter full name"
+                            required
+                        >
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label" for="email">Email Address</label>
+                        <input
+                            type="email"
+                            class="form-control"
+                            id="email"
+                            name="email"
+                            placeholder="Enter email address"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="btn btn-maroon w-100">
+                        Add Student
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+
+        <!-- STUDENT TABLE -->
+        <div class="col-lg-8">
+            <div class="content-card">
+
+                <h3 class="section-heading">Registered Students</h3>
+
+                <div class="table-responsive">
+                    <table class="table student-table table-hover mb-0">
+
+                        <thead>
+                            <tr>
+                                <th style="width: 10%;">#</th>
+                                <th>Full Name</th>
+                                <th>Email Address</th>
+                                <th style="width: 15%;">Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for student in students %}
+                            <tr>
+                                <td>{{ loop.index }}</td>
+                                <td>{{ student.full_name }}</td>
+                                <td>{{ student.email }}</td>
+                                <td>
+
+                                    <!-- SECURE DELETE FORM -->
+                                    <form
+                                        method="POST"
+                                        action="{{ url_for('delete_student', id=student.id) }}"
+                                        onsubmit="return confirm('Are you sure you want to delete this student?');"
+                                    >
+                                        <!-- CSRF TOKEN -->
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                                        <button
+                                            type="submit"
+                                            class="btn-delete"
+                                        >
+                                            Delete
+                                        </button>
+                                    </form>
+
+                                </td>
+                            </tr>
+
+                            {% else %}
+                            <tr>
+                                <td colspan="4" class="empty-state">
+                                    No students have been registered yet.
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <hr class="page-divider">
+
+    <p class="text-muted small">
+        Student records are displayed from the research system database.
+    </p>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,28 @@
+{
+    "dataset": "lidar_dataset.csv",
+    "total_rows": 18489600,
+    "range": {
+        "missing": 0,
+        "non_finite": 0,
+        "negative": 0,
+        "minimum": 0.002,
+        "maximum": 53.549,
+        "mean": 6.734513857628069
+    },
+    "intensity": {
+        "missing": 0,
+        "non_finite": 0,
+        "negative": 0,
+        "minimum": 0.0,
+        "maximum": 42704.0,
+        "mean": 1551.6613832641053
+    },
+    "checks": {
+        "row_count_matches": true,
+        "range_min_matches": true,
+        "range_max_matches": true,
+        "intensity_min_matches": true,
+        "intensity_max_matches": true
+    },
+    "validation_passed": true
+}

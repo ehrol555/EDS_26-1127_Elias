@@ -1,0 +1,283 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Home | LiDAR Research System{% endblock %}
+
+{% block content %}
+
+<style>
+    .hero-section {
+        background: linear-gradient(135deg, #4A1425 0%, #701C35 100%);
+        border-radius: 16px;
+        padding: 75px 55px;
+        color: white;
+        position: relative;
+        overflow: hidden;
+        margin-top: 25px;
+        box-shadow: 0 8px 25px rgba(74, 20, 37, 0.16);
+    }
+
+    .hero-section::after {
+        content: "";
+        position: absolute;
+        width: 280px;
+        height: 280px;
+        border: 35px solid rgba(255, 255, 255, 0.08);
+        border-radius: 50%;
+        right: -70px;
+        top: -80px;
+    }
+
+    .hero-label {
+        display: inline-block;
+        color: #FFFFFF;
+        border: 1px solid rgba(255, 255, 255, 0.45);
+        padding: 7px 13px;
+        border-radius: 5px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        margin-bottom: 22px;
+    }
+
+    .hero-section h1 {
+        color: white;
+        font-family: 'Poppins', sans-serif;
+        font-size: 38px;
+        font-weight: 700;
+        line-height: 1.35;
+        max-width: 700px;
+        margin-bottom: 20px;
+    }
+
+    .hero-section p {
+        color: #F0E9EC;
+        font-size: 16px;
+        line-height: 1.8;
+        max-width: 650px;
+    }
+
+    .btn-maroon {
+        background: white;
+        color: #701C35;
+        border: 1px solid white;
+        border-radius: 7px;
+        padding: 12px 23px;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-block;
+        transition: 0.2s;
+    }
+
+    .btn-maroon:hover {
+        background: #F1F2F4;
+        color: #4A1425;
+    }
+
+    .btn-outline-light-custom {
+        color: white;
+        border: 1px solid rgba(255,255,255,0.7);
+        border-radius: 7px;
+        padding: 12px 23px;
+        font-weight: 500;
+        text-decoration: none;
+        display: inline-block;
+        transition: 0.2s;
+    }
+
+    .btn-outline-light-custom:hover {
+        background: white;
+        color: #701C35;
+    }
+
+    .section-heading {
+        font-family: 'Poppins', sans-serif;
+        font-size: 22px;
+        font-weight: 600;
+        color: #4A1425;
+        border-left: 4px solid #701C35;
+        padding-left: 13px;
+        margin-bottom: 20px;
+    }
+
+    .info-card {
+        background: white;
+        border: 1px solid #E1E3E6;
+        border-radius: 12px;
+        padding: 25px;
+        height: 100%;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+        transition: 0.2s;
+    }
+
+    .info-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 7px 18px rgba(74, 20, 37, 0.09);
+    }
+
+    .info-card h4 {
+        color: #4A1425;
+        font-family: 'Poppins', sans-serif;
+        font-size: 17px;
+        font-weight: 600;
+        margin: 15px 0 10px;
+    }
+
+    .info-card p {
+        color: #68717D;
+        font-size: 14px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .info-icon {
+        width: 43px;
+        height: 43px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #F3E9ED;
+        color: #701C35;
+        border-radius: 9px;
+        font-size: 20px;
+    }
+
+    .research-banner {
+        background: white;
+        border: 1px solid #E1E3E6;
+        border-left: 4px solid #701C35;
+        border-radius: 10px;
+        padding: 22px;
+        margin-top: 35px;
+    }
+
+    .research-banner h4 {
+        font-family: 'Poppins', sans-serif;
+        color: #4A1425;
+        font-size: 17px;
+        font-weight: 600;
+    }
+
+    .research-banner p {
+        color: #68717D;
+        font-size: 14px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    @media (max-width: 768px) {
+        .hero-section {
+            padding: 45px 25px;
+        }
+
+        .hero-section h1 {
+            font-size: 29px;
+        }
+    }
+</style>
+
+<div class="container mb-5">
+
+    <section class="hero-section">
+
+        <span class="hero-label">
+            AUT-01 | AUTONOMOUS SYSTEMS AND ROBOTICS
+        </span>
+
+        <h1>
+            LiDAR Research and Statistical Analysis System
+        </h1>
+
+        <p>
+            An interactive research platform designed to explore LiDAR
+            measurement data through statistical analysis, data
+            visualization, and animated results.
+        </p>
+
+        <div class="d-flex flex-wrap gap-3 mt-4">
+
+            {% if current_user.is_authenticated %}
+
+                <a href="{{ url_for('dashboard') }}" class="btn-maroon">
+                    Go to Dashboard
+                </a>
+
+                <a href="{{ url_for('about') }}" class="btn-outline-light-custom">
+                    Learn More
+                </a>
+
+            {% else %}
+
+                <a href="{{ url_for('login') }}" class="btn-maroon">
+                    Sign In
+                </a>
+
+                <a href="{{ url_for('register') }}" class="btn-outline-light-custom">
+                    Create Account
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+    <section class="mt-5">
+
+        <h3 class="section-heading">System Overview</h3>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="info-card">
+                    <div class="info-icon">📊</div>
+                    <h4>Statistical Analysis</h4>
+                    <p>
+                        Examine LiDAR measurements through descriptive
+                        statistics, distribution analysis, and correlation.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="info-card">
+                    <div class="info-icon">📈</div>
+                    <h4>Data Visualization</h4>
+                    <p>
+                        Explore graphical representations of measurement
+                        range and raw intensity values.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="info-card">
+                    <div class="info-icon">🔬</div>
+                    <h4>Research Interpretation</h4>
+                    <p>
+                        Review statistical findings and understand
+                        observed relationships within the LiDAR dataset.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="research-banner">
+
+        <h4>About This Research System</h4>
+
+        <p>
+            This platform supports the analysis of LiDAR range and raw
+            intensity measurements. It provides tools for examining
+            measurement patterns, presenting statistical results, and
+            interpreting the relationship between recorded variables.
+        </p>
+
+    </section>
+
+</div>
+
+{% endblock %}

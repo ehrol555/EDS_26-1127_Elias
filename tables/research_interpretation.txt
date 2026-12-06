@@ -1,0 +1,53 @@
+
+LIDAR RANGE AND INTENSITY: RESEARCH INTERPRETATION
+
+1. GENERAL OBSERVATION
+
+The dataset contains LiDAR measurements collected at different
+measurement ranges. The analysis examines the relationship between
+measurement distance and raw return intensity.
+
+2. DISTANCE AND INTENSITY
+
+The highest average intensity was observed in distance interval:
+[3, 4)
+
+Its average raw intensity was:
+1912.94
+
+The lowest average intensity was observed in distance interval:
+[50, 51)
+
+Its average raw intensity was:
+61.68
+
+The results show that average raw intensity does not necessarily
+decrease consistently at every distance interval.
+
+3. PEARSON CORRELATION
+
+The previously calculated Pearson correlation coefficient is:
+-0.5458
+
+This indicates a moderate negative linear relationship between
+measurement range and raw intensity in the pooled dataset.
+
+4. INTERPRETATION
+
+As measurement range increases, raw intensity generally tends
+to decrease. However, other factors may also affect LiDAR
+intensity, so distance alone does not explain every variation.
+
+5. RESEARCH LIMITATION
+
+The dataset contains range and raw intensity measurements.
+Raw intensity is not a direct measurement of LiDAR confidence.
+Therefore, these findings describe intensity behavior rather
+than directly measuring confidence decay.
+
+6. CONCLUSION
+
+The analysis suggests a moderate negative relationship between
+LiDAR measurement range and raw return intensity. The observed
+pattern provides information about how recorded intensity
+varies with distance in the selected dataset.
