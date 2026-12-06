@@ -88,7 +88,7 @@ If redistribution is prohibited, the repository should contain permitted sample 
 Clone the repository:
 
 ```bash
-git clone https://github.com/[GITHUB_USERNAME]/EDS_26-1127_Elias.git
+git clone https://github.com/ehrol555/EDS_26-1127_Elias.git
 cd EDS_26-1127_Elias
 ```
 
