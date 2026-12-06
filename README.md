@@ -12,7 +12,7 @@ The LiDAR Research System is a web-based research application developed using Py
 
 | Item | Description |
 |---|---|
-| Original dataset name | [INSERT DATASET NAME] |
+| Original dataset name | lidar_dataset.csv |
 | Dataset provider | [INSERT PROVIDER] |
 | Dataset URL | [INSERT SOURCE URL] |
 | Dataset license | [INSERT LICENSE] |
